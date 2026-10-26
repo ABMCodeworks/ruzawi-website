@@ -63,15 +63,15 @@ export default function SafeguardingPage() {
           </div>
         </section>
       </main>
-      <Footer />
-      <div className="px-6 pb-5 pt-2 text-center">
+      <div className="flex justify-end px-6 pb-5 pt-2 lg:px-8">
         <a
           href="/anon-report.html"
-          className="inline-flex min-h-11 items-center rounded px-3 text-xs text-[#626b64] underline-offset-4 transition hover:text-[#00582C] hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#00582C]"
+          className="inline-flex min-h-11 items-center rounded px-3 text-xs text-[#47778D] underline-offset-4 transition hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#47778D]"
         >
           Report abuse
         </a>
       </div>
+      <Footer />
     </div>
   );
 }
