@@ -6,6 +6,7 @@ const pageSectionMap = {
   "Tradition at Ruzawi": "/tradition-at-ruzawi",
   Governance: "/governance",
   Staff: "/staff",
+  Safeguarding: "/safeguarding",
   "Junior Masters & Mistresses": "/junior-masters-and-mistresses",
 
   "Ruzawi Magazines": "/magazines",

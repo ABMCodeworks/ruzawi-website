@@ -9,6 +9,7 @@ import WelcomeHeadmasterPage from "./pages/WelcomeHeadmasterPage";
 import WhyRuzawiPage from "./pages/WhyRuzawiPage";
 import TraditionRuzawiPage from "./pages/TraditionRuzawiPage";
 import GovernancePage from "./pages/GovernancePage";
+import SafeguardingPage from "./pages/SafeguardingPage";
 import JuniorMastersMistressesPage from "./pages/JuniorMastersMistressesPage";
 import RopaPage from "./pages/RopaPage";
 import MagazinesPage from "./pages/MagazinesPage";
@@ -40,6 +41,7 @@ export default function App() {
         <Route path="/why-ruzawi" element={<WhyRuzawiPage />} />
         <Route path="/tradition-at-ruzawi" element={<TraditionRuzawiPage />} />
         <Route path="/governance" element={<GovernancePage />} />
+        <Route path="/safeguarding" element={<SafeguardingPage />} />
         <Route path="/staff" element={<StaffPage />} />
         <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
         <Route path="/terms-of-use" element={<TermsOfUsePage />} />

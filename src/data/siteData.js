@@ -34,6 +34,7 @@ export const menuGroups = [
       "Tradition at Ruzawi",
       "Governance",
       "Staff",
+      "Safeguarding",
     ],
   },
   {
