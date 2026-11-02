@@ -5,7 +5,7 @@ import AnonymousReportPage from "./pages/AnonymousReportPage";
 import TopBar from "./components/TopBar";
 import Footer from "./components/Footer";
 
-const reportingEnabled = import.meta.env.VITE_ANON_REPORT_ENABLED === "true";
+const reportingEnabled = (import.meta.env.VITE_ANON_REPORT_ENABLED ?? "true") === "true";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>

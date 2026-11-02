@@ -4,17 +4,24 @@ import process from "node:process";
 import { test } from "node:test";
 import { handler } from "../netlify/functions/anon-report.js";
 
-test("reporting is disabled unless explicitly enabled", async (t) => {
+test("reporting can be explicitly disabled", async (t) => {
   const savedEnv = { ...process.env };
   t.after(() => { process.env = savedEnv; });
   t.mock.method(globalThis, "fetch", () => { throw new Error("Disabled reporting must not make network requests"); });
-  for (const value of [undefined, "false", "", "TRUE"]) {
-    if (value === undefined) delete process.env.VITE_ANON_REPORT_ENABLED;
-    else process.env.VITE_ANON_REPORT_ENABLED = value;
+  for (const value of ["false", "", "TRUE"]) {
+    process.env.VITE_ANON_REPORT_ENABLED = value;
     const result = await handler({ httpMethod: "POST", body: "{}" });
     assert.equal(result.statusCode, 404);
     assert.equal(JSON.parse(result.body).success, false);
   }
+});
+
+test("reporting is enabled by default when no override is configured", async (t) => {
+  const savedEnv = { ...process.env };
+  t.after(() => { process.env = savedEnv; });
+  delete process.env.VITE_ANON_REPORT_ENABLED;
+  const result = await handler({ httpMethod: "GET" });
+  assert.equal(result.statusCode, 405);
 });
 
 test("anonymous reporting validates CAPTCHA and sends only the report", async (t) => {
@@ -23,7 +30,6 @@ test("anonymous reporting validates CAPTCHA and sends only the report", async (t
   process.env.RECAPTCHA_SECRET_KEY = "test-secret";
   process.env.RESEND_API_KEY = "test-key";
   process.env.RESEND_FROM = "School <website@example.com>";
-  delete process.env.ANON_REPORT_TO_EMAIL;
   t.after(() => { process.env = savedEnv; });
 
   const calls = [];
@@ -85,7 +91,7 @@ test("anonymous reporting validates CAPTCHA and sends only the report", async (t
   assert.equal(calls.length, 2);
   assert.deepEqual([...calls[0].options.body.keys()].sort(), ["response", "secret"]);
   const email = JSON.parse(calls[1].options.body);
-  assert.equal(email.to, "administrator@ruzawi.com");
+  assert.equal(email.to, "safeguarding@ruzawi.com");
   assert.equal(email.reply_to, undefined);
   assert.equal(email.replyTo, undefined);
   assert.equal(email.attachments, undefined);

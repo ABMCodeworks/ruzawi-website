@@ -68,7 +68,7 @@ export default function SafeguardingPage() {
           href="/anon-report.html"
           className="inline-flex min-h-11 items-center rounded px-3 text-xs text-[#47778D] underline-offset-4 transition hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#47778D]"
         >
-          Report abuse
+          Report issue
         </a>
       </div>
       <Footer />

@@ -18,7 +18,7 @@ function response(statusCode, message, success = false) {
 }
 
 export async function handler(event) {
-  if (process.env.VITE_ANON_REPORT_ENABLED !== "true") {
+  if ((process.env.VITE_ANON_REPORT_ENABLED ?? "true") !== "true") {
     return response(404, "This page is currently unavailable.");
   }
   if (event.httpMethod !== "POST") return response(405, "Method not allowed.");
@@ -73,7 +73,7 @@ export async function handler(event) {
     const resend = new Resend(process.env.RESEND_API_KEY);
     const { data, error } = await resend.emails.send({
       from: process.env.RESEND_FROM,
-      to: process.env.ANON_REPORT_TO_EMAIL || "administrator@ruzawi.com",
+      to: "safeguarding@ruzawi.com",
       subject: "Anonymous report — Ruzawi School",
       text: `An anonymous report was submitted through the school website.\n\n${report}\n\nNo sender contact details were requested.`,
     });

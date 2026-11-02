@@ -2,22 +2,22 @@
 
 ## Anonymous reporting
 
-Reporting is disabled by default. Set `VITE_ANON_REPORT_ENABLED=true` to enable
-both the page and submission endpoint. Any other value, including an unset
-variable, disables them. Configure this variable for both builds and functions
+Reporting is enabled by default for both the page and submission endpoint.
+Set `VITE_ANON_REPORT_ENABLED=false` to temporarily disable reporting, or `true`
+to explicitly enable it. Configure any override for both builds and functions
 in Netlify, then redeploy when changing it. Locally, set it in `.env` and restart
 Vite. While disabled, the form and CAPTCHA are not rendered and the endpoint
 returns 404 without processing or sending reports.
 
 `/anon-report` is a separate HTML entry so the main site's analytics and session
-recording scripts never load on the reporting page. There are no navigation or
-sitemap links. HTML metadata and Netlify response headers tell search engines not
+recording scripts never load on the reporting page. A discreet “Report issue” link
+appears above the Safeguarding page footer; there are no main-menu or sitemap links
+to the form. HTML metadata and Netlify response headers tell search engines not
 to index it. Crawling remains allowed so crawlers can read these directives.
 
 The form uses `VITE_RECAPTCHA_SITE_KEY`, and its Netlify function requires
 `RECAPTCHA_SECRET_KEY`, `RESEND_API_KEY`, and `RESEND_FROM`. Reports go to
-`ANON_REPORT_TO_EMAIL` when set, otherwise `administrator@ruzawi.com` (the existing
-general-enquiries destination). No sender identity, IP address, request headers,
+`safeguarding@ruzawi.com`. No sender identity, IP address, request headers,
 or CAPTCHA token is included in the email or logged by the function. Hosting and
 CAPTCHA providers may still process connection data. The report text itself can
 contain identifying information supplied by the reporter.
