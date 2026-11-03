@@ -39,3 +39,48 @@ The React Compiler is not enabled on this template because of its impact on dev 
 ## Expanding the ESLint configuration
 
 If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+
+
+## Pupil application portal
+
+`/online-applications` is now a preparation page linking to the separate verified
+application portal. Existing Apply Now links and `/online-application` redirects
+continue to reach that page. It retains document requirements, fees/bank details
+and the admissions process notice, but collects no pupil details or files.
+
+Set `VITE_APPLICATION_PORTAL_URL=https://apply.ruzawi.com/apply` in the Netlify
+**build** environment only when that portal is deployed and tested. Use the actual
+approved portal hostname if different. The URL must use HTTPS and contain no
+credentials, query string or fragment. Rebuild/redeploy when changing it. Without
+a valid configured URL, the page displays a temporary-unavailability notice and
+the Registrar contact instead of sending families to an unconfigured service.
+The value is a public destination, never an API secret.
+
+The old `/.netlify/functions/application-confirmation` function now returns HTTP
+410 for every request without parsing documents, forwarding to the internal API,
+or sending application/failed-attempt emails. There is no fallback to the legacy
+submission path. The new portal collects documents directly, so they do not pass
+through this site's Netlify function, its email templates or its analytics/session
+recording scripts. Other website forms remain separate.
+
+Coordinate the website deployment with the internal-server/intake cutover. First
+provision the isolated intake service, database migration/restricted credentials,
+Turnstile, verified email sender, private encrypted storage and ClamAV scanner.
+Confirm email links, submissions and staff review work end to end. Then configure
+the portal URL, deploy this website and retire internal legacy intake together.
+See `server/docs/SECURE_APPLICATION_INTAKE.md` in the `ruzawi-internal` project.
+
+For the intake service configuration, the existing published website documents
+are `/privacy-policy` and `/terms-of-use`; use their full HTTPS URLs. The latter
+contains general website/admissions terms; the school's full enrolment/withdrawal
+conditions still need to be supplied at the portal's configured admissions-terms
+URL. Do not assume general website terms contain all enrolment conditions.
+
+Remove obsolete application-only environment variables such as
+`APPLICATION_BACKEND_ENDPOINT`, `APPLICATION_ADMIN_EMAIL` and
+`APPLICATION_FAILED_EMAIL` from Netlify during cutover. Keep `RESEND_API_KEY`,
+`RESEND_FROM`, and reCAPTCHA settings where still used by contact, recruitment and
+anonymous-report forms. No secret email, Turnstile or internal API credentials
+belong in Vite variables.
+
+Checks: `node --test scripts/application-portal.test.js` and `npm run build`.
